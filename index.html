@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missions Seed Fund — Antioch21</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1A3F;
+    --navy-mid: #142952;
+    --deep-teal: #1A6B5C;
+    --teal: #2A9D8F;
+    --teal-light: #4DBFB0;
+    --sand: #F4EDE4;
+    --sand-light: #FAF7F3;
+    --warm-white: #FDFCFA;
+    --gold: #D4A843;
+    --gold-light: #E8C96A;
+    --coral: #E07A5F;
+    --text-dark: #1A1A1A;
+    --text-mid: #4A4A4A;
+    --text-light: #7A7A7A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background: var(--warm-white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--navy);
+    color: var(--sand);
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -20%;
+    width: 70vw;
+    height: 70vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(42,157,143,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -15%;
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,67,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .hero h1 {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    max-width: 14ch;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.5s;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    max-width: 38ch;
+    color: rgba(244,237,228,0.7);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+
+  .hero-scroll {
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+  }
+
+  .hero-scroll span {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(244,237,228,0.4);
+    margin-bottom: 0.75rem;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--teal-light), transparent);
+    margin: 0 auto;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 6rem 2rem;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    max-width: 20ch;
+    margin-bottom: 1.5rem;
+    color: var(--navy);
+  }
+
+  .section-body {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-mid);
+    max-width: 60ch;
+  }
+
+  /* ─── NEED SECTION ─── */
+  .need {
+    background: var(--sand-light);
+  }
+
+  .need-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 2.5rem 0 1.5rem;
+  }
+
+  .need-stat .big-num {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: var(--navy);
+  }
+
+  .need-stat .big-label {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    line-height: 1.4;
+  }
+
+  /* ─── GAP ─── */
+  .gap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .gap-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(10,26,63,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .gap-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(10,26,63,0.08);
+  }
+
+  .gap-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .gap-card h3 {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+
+  .gap-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-mid);
+  }
+
+  /* ─── RESPONSE ─── */
+  .response {
+    background: var(--navy);
+    color: var(--sand);
+  }
+
+  .response .section-label { color: var(--gold); }
+  .response .section-title { color: var(--sand); }
+  .response .section-body { color: rgba(244,237,228,0.7); }
+
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .pillar {
+    padding: 2rem;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .pillar-num {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    line-height: 1;
+  }
+
+  .pillar h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--sand);
+  }
+
+  .pillar p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(244,237,228,0.6);
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .how {
+    background: var(--sand-light);
+  }
+
+  .steps {
+    display: flex;
+    gap: 0;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .step {
+    flex: 1;
+    padding: 2.5rem 2rem;
+    position: relative;
+  }
+
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: rgba(10,26,63,0.1);
+  }
+
+  .step-num {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 3.5rem;
+    color: rgba(10,26,63,0.08);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .step h3 {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+
+  .step p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-mid);
+  }
+
+  /* ─── PRINCIPLES ─── */
+  .principles-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .principle {
+    padding: 2rem 0;
+    border-top: 3px solid var(--teal);
+  }
+
+  .principle h3 {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+
+  .principle p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-mid);
+  }
+
+  /* ─── IMPACT ─── */
+  .impact {
+    background: var(--warm-white);
+  }
+
+  .impact-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 3rem 0;
+  }
+
+  .impact-stat {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    background: var(--sand-light);
+    border-radius: 16px;
+  }
+
+  .impact-stat .num {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--deep-teal);
+    margin-bottom: 0.5rem;
+  }
+
+  .impact-stat .label {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.4;
+  }
+
+  .impact-quote {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 3.5rem;
+    color: var(--sand);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .impact-quote::before {
+    content: '\201C';
+    font-family: Georgia, serif;
+    font-size: 12rem;
+    position: absolute;
+    top: -2rem;
+    left: 1.5rem;
+    color: rgba(212,168,67,0.12);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .impact-quote blockquote {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.6;
+    max-width: 50ch;
+    position: relative;
+    z-index: 1;
+  }
+
+  .impact-quote cite {
+    display: block;
+    margin-top: 1.5rem;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── FUNDING ─── */
+  .funding {
+    background: var(--warm-white);
+  }
+
+  .funding-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .funding-now {
+    background: var(--sand-light);
+    border-radius: 20px;
+    padding: 3rem;
+  }
+
+  .funding-now h3 {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+
+  .funding-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(10,26,63,0.06);
+  }
+
+  .funding-row:last-child { border-bottom: none; }
+
+  .funding-row .fl { font-size: 0.9rem; color: var(--text-mid); }
+  .funding-row .fv {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--navy);
+  }
+
+  .funding-row.highlight .fv {
+    color: var(--coral);
+  }
+
+  .funding-forward {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 3rem;
+    color: var(--sand);
+  }
+
+  .funding-forward h3 {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .funding-forward p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(244,237,228,0.7);
+    margin-bottom: 1.5rem;
+  }
+
+  .year-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .year-block {
+    padding: 1.25rem;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+
+  .year-block .yr {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .year-block .yr-num {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--sand);
+    line-height: 1;
+  }
+
+  .year-block .yr-label {
+    font-size: 0.75rem;
+    color: rgba(244,237,228,0.5);
+    margin-top: 0.25rem;
+  }
+
+  /* ─── CTA ─── */
+  .cta {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: var(--sand);
+    text-align: center;
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(42,157,143,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta .section-label { color: var(--gold); }
+
+  .cta h2 {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15;
+    max-width: 18ch;
+    margin: 0 auto 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-body {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(244,237,228,0.7);
+    max-width: 48ch;
+    margin: 0 auto 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-actions .action {
+    padding: 1.5rem 2.5rem;
+    border-radius: 14px;
+    text-align: center;
+    min-width: 200px;
+  }
+
+  .action-primary {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .action-primary h4 {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .action-primary p {
+    font-size: 0.8rem;
+    color: rgba(10,26,63,0.6);
+  }
+
+  .action-secondary {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--sand);
+  }
+
+  .action-secondary h4 {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .action-secondary p {
+    font-size: 0.8rem;
+    color: rgba(244,237,228,0.5);
+  }
+
+  .cta-contact {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: rgba(244,237,228,0.5);
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-contact a {
+    color: var(--teal-light);
+    text-decoration: none;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    color: rgba(244,237,228,0.3);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer strong {
+    color: rgba(244,237,228,0.5);
+    font-weight: 600;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    section { padding: 4rem 1.5rem; }
+    .gap-grid, .pillar-grid, .principles-row, .impact-stats, .funding-hero, .year-row {
+      grid-template-columns: 1fr;
+    }
+    .steps { flex-direction: column; }
+    .step:not(:last-child)::after { display: none; }
+    .cta-actions { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-label">In partnership with Antioch21</div>
+  <h1>The Missions <em>Seed Fund</em></h1>
+  <p class="hero-sub">Mobilising churches for the Decade of Missions 2023–2033. Catalytic funding to help Singapore churches send long-term workers to the least-reached.</p>
+  <div class="hero-scroll">
+    <span>Scroll to explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════ THE NEED ═══════ -->
+<section class="need">
+  <div class="container reveal">
+    <div class="section-label">The Global Need</div>
+    <div class="section-title">The harvest is plentiful, but the labourers are few.</div>
+    <div class="need-stat">
+      <span class="big-num">3B</span>
+      <span class="big-label">people remain in unreached people groups — <br>places with limited or no access to the Good News.</span>
+    </div>
+    <p class="section-body">As of 2026, over 3 billion people live in populations with less than 2% evangelical Christians. The scale of the remaining task calls for a sustained, strategic, and sacrificial response from the global Church — and from Singapore.</p>
+  </div>
+</section>
+
+<!-- ═══════ THE GAP ═══════ -->
+<section class="gap" style="background: var(--warm-white);">
+  <div class="container reveal">
+    <div class="section-label">The Gap in Singapore</div>
+    <div class="section-title">Willing hearts, fragmented structures.</div>
+    <p class="section-body">Despite a strong missions heritage, Singapore faces growing structural challenges that hinder the sending and sustaining of long-term workers.</p>
+    <div class="gap-grid">
+      <div class="gap-card">
+        <div class="gap-icon" style="background: rgba(224,122,95,0.1); color: var(--coral);">↓</div>
+        <h3>Declining Long-Term Sending</h3>
+        <p>Fewer workers are deploying to hard-to-reach places for extended periods, even as the need grows.</p>
+      </div>
+      <div class="gap-card">
+        <div class="gap-icon" style="background: rgba(42,157,143,0.1); color: var(--teal);">⛪</div>
+        <h3>Gaps in Church Capacity</h3>
+        <p>Churches who desire to send may lack the structures and resources to support missionaries well — before, during, and after deployment.</p>
+      </div>
+      <div class="gap-card">
+        <div class="gap-icon" style="background: rgba(212,168,67,0.1); color: var(--gold);">◇</div>
+        <h3>Fragmented Funding</h3>
+        <p>A lack of coordinated funding makes it difficult to distribute resources to those who need it the most.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ OUR RESPONSE ═══════ -->
+<section class="response">
+  <div class="container reveal">
+    <div class="section-label">Our Response</div>
+    <div class="section-title">A seed that multiplies.</div>
+    <p class="section-body">The Missions Seed Fund is a pooled, catalytic fund — open to all Singaporean churches — that provides seed funding to help get workers started in the field, and journeys with churches to build long-term sending capacity.</p>
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>Pooled Fund</h3>
+        <p>Open and inclusive to all Singaporean churches, regardless of denomination or ethnicity. Kingdom-level collaboration.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>Catalytic Support</h3>
+        <p>Providing up to one-third of livelihood costs for the first two years — capped at $1K/month for singles, $3K/month for families.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>Church Partnerships</h3>
+        <p>We partner with the church, not just the individual. Applications come through a committed local church, ensuring holistic support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ HOW IT WORKS ═══════ -->
+<section class="how">
+  <div class="container reveal">
+    <div class="section-label">How It Works</div>
+    <div class="section-title">A clear, rigorous, and supportive pathway.</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Apply</h3>
+        <p>Churches submit an application with the Church Missions Readiness Assessment (CMRA), ensuring alignment and commitment.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Review</h3>
+        <p>Shortlisted applications are assessed by an experienced, independent Seed Fund Advisory Committee.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Launch</h3>
+        <p>Selected churches sign an agreement focused on mutual support, relationship building, and growth. Unsuccessful applicants receive targeted feedback for future readiness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PRINCIPLES ═══════ -->
+<section style="background: var(--warm-white);">
+  <div class="container reveal">
+    <div class="section-label">Partnership Philosophy</div>
+    <div class="section-title">We don't just fund individuals.</div>
+    <p class="section-body">We partner for sustainable church-sending capacity. Every element of the Seed Fund is designed around three convictions.</p>
+    <div class="principles-row">
+      <div class="principle">
+        <h3>Church-Led Sending</h3>
+        <p>Applications come through a committed local church. We partner with the church, not just the individual, ensuring holistic support and accountability.</p>
+      </div>
+      <div class="principle">
+        <h3>Catalytic, Not Dependent</h3>
+        <p>Seed funding covers up to one-third of costs for two years. This catalyses action without creating long-term dependency — the church builds its own sending muscle.</p>
+      </div>
+      <div class="principle">
+        <h3>Strategic Focus</h3>
+        <p>Priority is given to deployments to unreached people groups (UPGs), ensuring that resources flow where the need is greatest and access is hardest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ IMPACT ═══════ -->
+<section class="impact">
+  <div class="container reveal">
+    <div class="section-label">Impact So Far</div>
+    <div class="section-title">Seeds planted, workers launched.</div>
+    <div class="impact-stats">
+      <div class="impact-stat">
+        <div class="num">17</div>
+        <div class="label">Missionaries supported<br>(families &amp; individuals)</div>
+      </div>
+      <div class="impact-stat">
+        <div class="num">6</div>
+        <div class="label">Local churches<br>partnered with</div>
+      </div>
+      <div class="impact-stat">
+        <div class="num">5</div>
+        <div class="label">Countries<br>reached</div>
+      </div>
+    </div>
+    <div class="impact-quote">
+      <blockquote>"The Seed Fund provided the necessary catalyst in propelling our church to launch a church planting team into Japan. It truly demonstrated Kingdom Unity in action, showing we are not alone in the call of God for the nations."</blockquote>
+      <cite>— Pastor Kevin Zhang, Missions Pastor, 3:16 Church</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FUNDING ═══════ -->
+<section class="funding">
+  <div class="container reveal">
+    <div class="section-label">Funding</div>
+    <div class="section-title">Where we stand, and where we're headed.</div>
+    <div class="funding-hero">
+      <div class="funding-now">
+        <h3>Progress to Date</h3>
+        <div class="funding-row">
+          <span class="fl">Total raised (134 donors, 4 churches)</span>
+          <span class="fv">$423K</span>
+        </div>
+        <div class="funding-row">
+          <span class="fl">Committed to 6 churches</span>
+          <span class="fv">$360K</span>
+        </div>
+        <div class="funding-row">
+          <span class="fl">Surplus for 2026 grant calls</span>
+          <span class="fv">$63K</span>
+        </div>
+        <div class="funding-row highlight">
+          <span class="fl">Needed for current pipeline</span>
+          <span class="fv">$393K</span>
+        </div>
+      </div>
+      <div class="funding-forward">
+        <h3>Looking Ahead: 2026–2028</h3>
+        <p>To sustain momentum and meet growing demand from churches, we're working toward $3M to support up to 90 new applicants over three years.</p>
+        <div class="year-row">
+          <div class="year-block">
+            <div class="yr">2026</div>
+            <div class="yr-num">15</div>
+            <div class="yr-label">applicants</div>
+          </div>
+          <div class="year-block">
+            <div class="yr">2027</div>
+            <div class="yr-num">30</div>
+            <div class="yr-label">applicants</div>
+          </div>
+          <div class="year-block">
+            <div class="yr">2028</div>
+            <div class="yr-num">45</div>
+            <div class="yr-label">applicants</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="cta">
+  <div class="container reveal">
+    <div class="section-label">Partner With Us</div>
+    <h2>Your giving helps launch labourers into the field.</h2>
+    <p class="cta-body">There are three ways to partner in what God is doing through the Missions Seed Fund.</p>
+    <div class="cta-actions">
+      <div class="action action-primary">
+        <h4>Give</h4>
+        <p>Support the Seed Fund</p>
+      </div>
+      <div class="action action-secondary">
+        <h4>Pray</h4>
+        <p>For workers to be raised &amp; sent</p>
+      </div>
+      <div class="action action-secondary">
+        <h4>Connect</h4>
+        <p>Explore strategic partnerships</p>
+      </div>
+    </div>
+    <p class="cta-contact">For larger donations (SGD 10,000+) or to chat, contact Darrell Ong at <a href="mailto:darrellong@antioch21.sg">darrellong@antioch21.sg</a></p>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <strong>Missions Seed Fund</strong> · In partnership with <strong>Antioch21</strong> · Mobilising the Singapore Church for the Decade of Missions 2023–2033
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
